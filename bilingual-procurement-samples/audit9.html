@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="uk">
+<head><script src="local-store.js"></script>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Карта оцінки постачальника | IPSM</title>
+<style>
+:root{--coral:#EF5355;--navy:#2E3652;--ink:#202536;--muted:#5D6678;--line:#D8DCE4;--pale:#F2F3F6;--blue:#00A1D8}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;font-family:Arial,Helvetica,sans-serif;background:#151927;color:var(--ink)}body{display:grid;place-items:center;padding:0}
+.deck{width:min(100vw,calc(100vh * 16 / 9));min-height:min(100vh,calc(100vw * 9 / 16));position:relative;background:#fff;box-shadow:0 20px 70px #0008;padding:3.2% 3.5% 4.5%;overflow:auto}
+.logo{position:absolute;right:2%;top:1.5%;width:12%;height:8%;object-fit:contain}.title{padding-right:15%;margin-bottom:1.3%}
+h1{font-size:clamp(25px,2.25vw,36px);line-height:1.1;color:var(--navy);margin:0 0 .45%}
+.subtitle{margin:0;color:var(--muted);font-size:clamp(13px,1.05vw,17px);line-height:1.3}
+.tabs{display:flex;gap:8px;margin:1.4% 0 1%;border-bottom:1px solid var(--line)}
+.tabs button{border:0;border-bottom:4px solid transparent;background:#F2F3F6;color:var(--navy);font-size:clamp(14px,1.12vw,18px);font-weight:700;padding:.62em 1.2em;cursor:pointer;border-radius:8px 8px 0 0}
+.tabs button[aria-selected="true"]{background:#FCEBEC;border-bottom-color:var(--coral);color:var(--navy)}
+.meta{display:grid;grid-template-columns:1.1fr 1.5fr .9fr;gap:12px;margin-bottom:1%}
+.field{background:#F7F8FA;border:1px solid var(--line);border-top:4px solid var(--blue);border-radius:7px;padding:8px 11px;min-width:0}
+.field label{display:block;font-size:clamp(11px,.85vw,14px);font-weight:700;color:var(--muted);margin-bottom:4px}.cpv-help{display:block;margin-top:5px;font-size:clamp(10px,.72vw,12px);color:#086A9F;text-decoration:underline}
+input,select,textarea{font:inherit;color:var(--ink);border:1px solid #BFC6D2;border-radius:5px;background:#fff;padding:7px 8px;min-width:0;width:100%}
+.meta input,.meta select{font-size:clamp(13px,1vw,16px);height:36px}
+.table-wrap{overflow:auto;border:1px solid var(--line);border-radius:7px}
+table{width:100%;border-collapse:collapse;table-layout:fixed;min-width:980px}
+th{background:#F2F3F6;color:var(--navy);text-align:left;font-size:clamp(12px,.96vw,15px);padding:9px 8px;line-height:1.15;border-bottom:1px solid var(--line)}
+td{padding:6px 7px;border-bottom:1px solid var(--line);vertical-align:top}
+td input,td textarea{font-size:clamp(12px,.88vw,14px);line-height:1.2;min-height:34px}
+td textarea{resize:vertical;min-height:42px}
+td .number{text-align:center}
+.score-cell{font-weight:700;text-align:center;color:var(--navy);font-size:clamp(13px,1vw,16px);padding-top:15px}
+tfoot td{background:#F7F8FA;font-weight:700;color:var(--navy);font-size:clamp(12px,.95vw,15px);padding:9px 8px}
+tfoot .warning{color:var(--coral)}tfoot .ok{color:#13734B}
+.actions{display:flex;align-items:center;gap:8px;margin-top:9px;flex-wrap:wrap}
+.actions button{border:0;border-radius:6px;padding:8px 12px;background:var(--navy);color:#fff;font-weight:700;cursor:pointer;font-size:13px}
+.actions button.secondary{background:#E9F6FA;color:var(--navy);border:1px solid #B6E7F2}
+.actions button.danger{background:#fff;color:#A93238;border:1px solid #E9B5B7;padding:6px 9px}
+.group-result{margin:12px 0;padding:12px;background:#F7F8FA;border:1px solid var(--line);border-radius:7px}.group-result h2{font-size:18px;color:var(--navy);margin:0 0 6px}.group-result p{font-size:13px;margin:4px 0 8px}.group-result summary{cursor:pointer;color:var(--navy);font-weight:700;padding:6px}.share-fallback{width:100%;height:70px;margin-top:8px;font-size:11px}.syncbar{margin:8px 0 12px;padding:8px 12px;border-radius:6px;background:#EAF6FA;color:var(--navy);font-size:13px}.syncbar.error{background:#FCEBEC;color:#842f34}.group-results{margin-top:14px;padding:12px;background:#F7F8FA;border:1px solid var(--line);border-radius:7px}.group-results h2{font-size:18px;color:var(--navy);margin:0 0 4px}.results-note{font-size:12px;color:var(--muted);margin:0 0 8px}.group-result{margin:8px 0;padding:10px;background:#fff;border:1px solid var(--line);border-radius:6px}.group-result h3{font-size:15px;color:var(--navy);margin:0 0 4px}.delete-result{margin:4px 0 8px;border:1px solid #E9B5B7;border-radius:5px;background:#fff;color:#A93238;padding:6px 10px;font:inherit;font-size:13px;font-weight:700;cursor:pointer}.delete-result:hover{background:#FCEBEC}.delete-result:disabled{opacity:.55;cursor:wait}.group-result p{font-size:12px;margin:3px 0 6px}.group-result details{font-size:12px}.group-result summary{cursor:pointer;color:var(--navy);font-weight:700;padding:5px}.group-result table{min-width:760px}.group-result .table-wrap{max-height:42vh;overflow:auto;overscroll-behavior:contain}.guidance{margin:8px 0 0;padding:8px 10px;background:#EAF6FA;border-left:5px solid var(--blue);font-size:clamp(11px,.85vw,14px);line-height:1.25;color:var(--navy)}
+.status{margin-left:auto;color:var(--muted);font-size:12px}
+.footer{pointer-events:none;position:absolute;left:3.5%;right:3.5%;bottom:1.3%;height:3.5%;border-top:2px solid var(--navy);display:flex;justify-content:space-between;align-items:flex-start;padding-top:.45%;font-size:clamp(9px,.7vw,12px);letter-spacing:.1em;font-weight:700;color:var(--navy);opacity:.85}
+/* Larger type for the live exercise and shared results */
+h1{font-size:clamp(28px,2.5vw,40px)}
+.subtitle{font-size:clamp(15px,1.2vw,20px)}
+.tabs button{font-size:clamp(16px,1.25vw,20px)}
+.field label{font-size:clamp(13px,.98vw,16px)}
+.meta input,.meta select{font-size:clamp(15px,1.1vw,18px);height:40px}
+th{font-size:clamp(14px,1.05vw,17px)}
+td{padding:8px}
+td input,td textarea{font-size:clamp(14px,1vw,16px);line-height:1.25;min-height:38px}
+.score-cell{font-size:clamp(15px,1.12vw,18px)}
+tfoot td{font-size:clamp(14px,1.05vw,17px)}
+.actions button{font-size:15px}
+.group-result h2,.group-results h2{font-size:20px}
+.group-result p,.group-result details{font-size:14px}
+.results-note{font-size:14px}
+.share-fallback{font-size:13px}
+.syncbar,.status{font-size:14px}
+.guidance{font-size:clamp(13px,.95vw,16px)}
+.group-picker{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:1.4% 0 1%;padding:8px 11px;background:#F7F8FA;border:1px solid var(--line);border-left:5px solid var(--coral);border-radius:7px;color:var(--navy)}.group-picker label{font-size:clamp(14px,1vw,17px);font-weight:700}.group-picker select{width:auto;min-width:145px;font-size:clamp(14px,1vw,17px);font-weight:700}.group-picker span{font-size:clamp(13px,.9vw,15px);color:var(--muted)}
+@media(max-width:760px){.group-picker{align-items:flex-start;flex-direction:column;gap:6px}.group-picker select{width:100%}}
+[hidden]{display:none!important}
+@media(max-width:760px){body{display:block}.deck{width:100%;min-height:100vh;padding:22px 14px 65px}.logo{width:19%;height:42px;right:12px;top:10px}.title{padding-right:20%;margin-bottom:14px}.meta{grid-template-columns:1fr;gap:8px}.tabs{overflow:auto}.tabs button{white-space:nowrap}.footer{position:fixed;background:#fff;left:14px;right:14px;bottom:0;height:32px}.status{width:100%;margin:0}.actions{gap:6px}}
+@media print{html,body{background:#fff}.deck{width:100%;min-height:0;box-shadow:none;padding:18px}.logo{top:12px;right:18px}.tabs,.actions,.footer button{display:none!important}.table-wrap{overflow:visible}table{min-width:0;font-size:10px}th{font-size:10px}td input,td textarea{border:0;padding:2px;font-size:9px;resize:none} .deck{overflow:visible}}
+</style>
+</head>
+<body>
+<main class="deck">
+
+<header class="title"><h1>Карта оцінки постачальника</h1><p class="subtitle">Оберіть критерії, узгодьте ваги, оцініть фактичне виконання й зафіксуйте дії для покращення.</p></header>
+<div class="syncbar" id="sync-status" role="status" aria-live="polite">Перевіряю підключення до спільної сесії…</div>
+<div class="group-picker"><label for="group-select">Група, що заповнює форму</label><select id="group-select" aria-label="Оберіть групу"><option value="1">Група 1</option><option value="2">Група 2</option><option value="3">Група 3</option><option value="4">Група 4</option></select><span>Збережені відповіді всіх груп відображаються нижче.</span></div>
+<section id="panel-1" role="region" aria-label="Форма оцінки групи 1" >
+<div class="meta">
+<div class="field"><label for="supplier-1">Постачальник</label><input id="supplier-1" data-field="supplier" placeholder="Введіть назву постачальника"></div>
+<div class="field"><label for="cpv-1">Категорія закупівлі · CPV (ДК 021:2015)</label><input id="cpv-1" data-field="cpv" placeholder="Введіть код і назву категорії"><a class="cpv-help" href="https://radnuk.com.ua/poshuk-dk-021-2015/" target="_blank" rel="noopener">Знайти код у базі CPV (ДК 021:2015)</a></div>
+<div class="field"><label for="type-1">Тип оцінки</label><select id="type-1" data-field="type"><option>Поточна річна оцінка</option></select></div>
+</div>
+<div class="table-wrap"><table>
+<colgroup><col style="width:15%"><col style="width:19%"><col style="width:8%"><col style="width:9%"><col style="width:10%"><col style="width:29%"><col style="width:10%"></colgroup>
+<thead><tr><th>Критерій</th><th>Показник, ціль і доказ</th><th>Вага, %</th><th>Бал, 0–5</th><th>Зважений бал</th><th>Активності для покращення</th><th>Дія</th></tr></thead>
+<tbody data-rows>
+<tr><td><input aria-label="Критерій" list="criteria-options" value="Якість"></td><td><textarea aria-label="Міра / джерело">Частка отриманих замовлень, що відповідають специфікації; акти приймання й реєстр претензій. Визначте ціль і пороги балів.</textarea></td><td><input class="number weight" type="number" min="0" max="100" step="1" value="40" aria-label="Вага, відсотків"></td><td><select class="number points" aria-label="Оцінка за шкалою від 0 до 5"><option value="">—</option><option value="0">0</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option></select></td><td class="score-cell">—</td><td><textarea aria-label="Активності для покращення" placeholder="Що зробити, хто відповідає, до якого строку?"></textarea></td><td><button class="danger" type="button" onclick="removeRow(this)" aria-label="Видалити критерій">Видалити</button></td></tr>
+<tr><td><input aria-label="Критерій" list="criteria-options" value="Надійність поставок"></td><td><textarea aria-label="Міра / джерело">Частка замовлень OTIF (вчасно й повністю); журнал замовлень. Визначте ціль і пороги балів.</textarea></td><td><input class="number weight" type="number" min="0" max="100" step="1" value="30" aria-label="Вага, відсотків"></td><td><select class="number points" aria-label="Оцінка за шкалою від 0 до 5"><option value="">—</option><option value="0">0</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option></select></td><td class="score-cell">—</td><td><textarea aria-label="Активності для покращення" placeholder="Що зробити, хто відповідає, до якого строку?"></textarea></td><td><button class="danger" type="button" onclick="removeRow(this)" aria-label="Видалити критерій">Видалити</button></td></tr>
+<tr><td><input aria-label="Критерій" list="criteria-options" value="Комунікація та реагування"></td><td><textarea aria-label="Міра / джерело">Погоджена шкала за прикладами реагування; журнал звернень і відгуки користувачів.</textarea></td><td><input class="number weight" type="number" min="0" max="100" step="1" value="10" aria-label="Вага, відсотків"></td><td><select class="number points" aria-label="Оцінка за шкалою від 0 до 5"><option value="">—</option><option value="0">0</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option></select></td><td class="score-cell">—</td><td><textarea aria-label="Активності для покращення" placeholder="Що зробити, хто відповідає, до якого строку?"></textarea></td><td><button class="danger" type="button" onclick="removeRow(this)" aria-label="Видалити критерій">Видалити</button></td></tr>
+<tr><td><input aria-label="Критерій" list="criteria-options" value="Ціна та комерційні умови"></td><td><textarea aria-label="Міра / джерело">Відхилення рахунків і додаткових витрат від погоджених умов; договір та фінансові дані.</textarea></td><td><input class="number weight" type="number" min="0" max="100" step="1" value="10" aria-label="Вага, відсотків"></td><td><select class="number points" aria-label="Оцінка за шкалою від 0 до 5"><option value="">—</option><option value="0">0</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option></select></td><td class="score-cell">—</td><td><textarea aria-label="Активності для покращення" placeholder="Що зробити, хто відповідає, до якого строку?"></textarea></td><td><button class="danger" type="button" onclick="removeRow(this)" aria-label="Видалити критерій">Видалити</button></td></tr>
+<tr><td><input aria-label="Критерій" list="criteria-options" value="Докази виконання та звітність"></td><td><textarea aria-label="Міра / джерело">Своєчасність і повнота актів та звітів; реєстр договірної звітності.</textarea></td><td><input class="number weight" type="number" min="0" max="100" step="1" value="10" aria-label="Вага, відсотків"></td><td><select class="number points" aria-label="Оцінка за шкалою від 0 до 5"><option value="">—</option><option value="0">0</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option></select></td><td class="score-cell">—</td><td><textarea aria-label="Активності для покращення" placeholder="Що зробити, хто відповідає, до якого строку?"></textarea></td><td><button class="danger" type="button" onclick="removeRow(this)" aria-label="Видалити критерій">Видалити</button></td></tr>
+</tbody>
+<tfoot><tr><td colspan="2">Разом</td><td id="weight-total">100%</td><td colspan="2">Підсумок із 100: <span id="score-total">—</span></td><td colspan="2">З’явиться після оцінки всіх критеріїв і розподілу 100% ваги</td></tr></tfoot>
+</table></div>
+<div class="actions"><button type="button" onclick="addRow()">＋ Додати критерій</button><button type="button" class="secondary save-button" onclick="saveGroup()">Зберегти результат групи</button><button type="button" class="secondary" onclick="window.print()">Друк / PDF</button><span class="status" aria-live="polite">Готово до локального введення</span></div>
+<p class="guidance"><b>Шкала:</b> 0 — зобов’язання не виконано або доказів немає; 1 — суттєво нижче вимоги; 2 — нижче цілі; 3 — ціль виконано; 4 — ціль перевищено; 5 — значно перевищено, ефект підтверджено. Для кількісного KPI наперед задайте межі балів; для якісного — приклади спостережуваної поведінки як доказ. <b>Формула:</b> вага (%) × бал ÷ 5. Наприклад, вага 40% і бал 4 дають 32 зважені бали. Активність має містити дію, відповідального та строк.</p>
+</section><section id="panel-2" role="region" aria-label="Форма оцінки групи 2" hidden>
+<div class="meta">
+<div class="field"><label for="supplier-2">Постачальник</label><input id="supplier-2" data-field="supplier" placeholder="Введіть назву постачальника"></div>
+<div class="field"><label for="cpv-2">Категорія закупівлі · CPV (ДК 021:2015)</label><input id="cpv-2" data-field="cpv" placeholder="Введіть код і назву категорії"><a class="cpv-help" href="https://radnuk.com.ua/poshuk-dk-021-2015/" target="_blank" rel="noopener">Знайти код у базі CPV (ДК 021:2015)</a></div>
+<div class="field"><label for="type-2">Тип оцінки</label><select id="type-2" data-field="type"><option>Поточна річна оцінка</option></select></div>
+</div>
+<div class="table-wrap"><table>
+<colgroup><col style="width:15%"><col style="width:19%"><col style="width:8%"><col style="width:9%"><col style="width:10%"><col style="width:29%"><col style="width:10%"></colgroup>
+<thead><tr><th>Критерій</th><th>Показник, ціль і доказ</th><th>Вага, %</th><th>Бал, 0–5</th><th>Зважений бал</th><th>Активності для покращення</th><th>Дія</th></tr></thead>
+<tbody data-rows>
+<tr><td><input aria-label="Критерій" list="criteria-options" value="Якість"></td><td><textarea aria-label="Міра / джерело">Частка отриманих замовлень, що відповідають специфікації; акти приймання й реєстр претензій. Визначте ціль і пороги балів.</textarea></td><td><input class="number weight" type="number" min="0" max="100" step="1" value="40" aria-label="Вага, відсотків"></td><td><select class="number points" aria-label="Оцінка за шкалою від 0 до 5"><option value="">—</option><option value="0">0</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option></select></td><td class="score-cell">—</td><td><textarea aria-label="Активності для покращення" placeholder="Що зробити, хто відповідає, до якого строку?"></textarea></td><td><button class="danger" type="button" onclick="removeRow(this)" aria-label="Видалити критерій">Видалити</button></td></tr>
+<tr><td><input aria-label="Критерій" list="criteria-options" value="Надійність поставок"></td><td><textarea aria-label="Міра / джерело">Частка замовлень OTIF (вчасно й повністю); журнал замовлень. Визначте ціль і пороги балів.</textarea></td><td><input class="number weight" type="number" min="0" max="100" step="1" value="30" aria-label="Вага, відсотків"></td><td><select class="number points" aria-label="Оцінка за шкалою від 0 до 5"><option value="">—</option><option value="0">0</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option></select></td><td class="score-cell">—</td><td><textarea aria-label="Активності для покращення" placeholder="Що зробити, хто відповідає, до якого строку?"></textarea></td><td><button class="danger" type="button" onclick="removeRow(this)" aria-label="Видалити критерій">Видалити</button></td></tr>
+<tr><td><input aria-label="Критерій" list="criteria-options" value="Комунікація та реагування"></td><td><textarea aria-label="Міра / джерело">Погоджена шкала за прикладами реагування; журнал звернень і відгуки користувачів.</textarea></td><td><input class="number weight" type="number" min="0" max="100" step="1" value="10" aria-label="Вага, відсотків"></td><td><select class="number points" aria-label="Оцінка за шкалою від 0 до 5"><option value="">—</option><option value="0">0</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option></select></td><td class="score-cell">—</td><td><textarea aria-label="Активності для покращення" placeholder="Що зробити, хто відповідає, до якого строку?"></textarea></td><td><button class="danger" type="button" onclick="removeRow(this)" aria-label="Видалити критерій">Видалити</button></td></tr>
+<tr><td><input aria-label="Критерій" list="criteria-options" value="Ціна та комерційні умови"></td><td><textarea aria-label="Міра / джерело">Відхилення рахунків і додаткових витрат від погоджених умов; договір та фінансові дані.</textarea></td><td><input class="number weight" type="number" min="0" max="100" step="1" value="10" aria-label="Вага, відсотків"></td><td><select class="number points" aria-label="Оцінка за шкалою від 0 до 5"><option value="">—</option><option value="0">0</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option></select></td><td class="score-cell">—</td><td><textarea aria-label="Активності для покращення" placeholder="Що зробити, хто відповідає, до якого строку?"></textarea></td><td><button class="danger" type="button" onclick="removeRow(this)" aria-label="Видалити критерій">Видалити</button></td></tr>
+<tr><td><input aria-label="Критерій" list="criteria-options" value="Докази виконання та звітність"></td><td><textarea aria-label="Міра / джерело">Своєчасність і повнота актів та звітів; реєстр договірної звітності.</textarea></td><td><input class="number weight" type="number" min="0" max="100" step="1" value="10" aria-label="Вага, відсотків"></td><td><select class="number points" aria-label="Оцінка за шкалою від 0 до 5"><option value="">—</option><option value="0">0</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option></select></td><td class="score-cell">—</td><td><textarea aria-label="Активності для покращення" placeholder="Що зробити, хто відповідає, до якого строку?"></textarea></td><td><button class="danger" type="button" onclick="removeRow(this)" aria-label="Видалити критерій">Видалити</button></td></tr>
+</tbody>
+<tfoot><tr><td colspan="2">Разом</td><td id="weight-total">100%</td><td colspan="2">Підсумок із 100: <span id="score-total">—</span></td><td colspan="2">З’явиться після оцінки всіх критеріїв і розподілу 100% ваги</td></tr></tfoot>
+</table></div>
+<div class="actions"><button type="button" onclick="addRow()">＋ Додати критерій</button><button type="button" class="secondary save-button" onclick="saveGroup()">Зберегти результат групи</button><button type="button" class="secondary" onclick="window.print()">Друк / PDF</button><span class="status" aria-live="polite">Готово до локального введення</span></div>
+<p class="guidance"><b>Шкала:</b> 0 — зобов’язання не виконано або доказів немає; 1 — суттєво нижче вимоги; 2 — нижче цілі; 3 — ціль виконано; 4 — ціль перевищено; 5 — значно перевищено, ефект підтверджено. Для кількісного KPI наперед задайте межі балів; для якісного — приклади спостережуваної поведінки як доказ. <b>Формула:</b> вага (%) × бал ÷ 5. Наприклад, вага 40% і бал 4 дають 32 зважені бали. Активність має містити дію, відповідального та строк.</p>
+</section><section id="panel-3" role="region" aria-label="Форма оцінки групи 3" hidden>
+<div class="meta">
+<div class="field"><label for="supplier-3">Постачальник</label><input id="supplier-3" data-field="supplier" placeholder="Введіть назву постачальника"></div>
+<div class="field"><label for="cpv-3">Категорія закупівлі · CPV (ДК 021:2015)</label><input id="cpv-3" data-field="cpv" placeholder="Введіть код і назву категорії"><a class="cpv-help" href="https://radnuk.com.ua/poshuk-dk-021-2015/" target="_blank" rel="noopener">Знайти код у базі CPV (ДК 021:2015)</a></div>
+<div class="field"><label for="type-3">Тип оцінки</label><select id="type-3" data-field="type"><option>Поточна річна оцінка</option></select></div>
+</div>
+<div class="table-wrap"><table>
+<colgroup><col style="width:15%"><col style="width:19%"><col style="width:8%"><col style="width:9%"><col style="width:10%"><col style="width:29%"><col style="width:10%"></colgroup>
+<thead><tr><th>Критерій</th><th>Показник, ціль і доказ</th><th>Вага, %</th><th>Бал, 0–5</th><th>Зважений бал</th><th>Активності для покращення</th><th>Дія</th></tr></thead>
+<tbody data-rows>
+<tr><td><input aria-label="Критерій" list="criteria-options" value="Якість"></td><td><textarea aria-label="Міра / джерело">Частка отриманих замовлень, що відповідають специфікації; акти приймання й реєстр претензій. Визначте ціль і пороги балів.</textarea></td><td><input class="number weight" type="number" min="0" max="100" step="1" value="40" aria-label="Вага, відсотків"></td><td><select class="number points" aria-label="Оцінка за шкалою від 0 до 5"><option value="">—</option><option value="0">0</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option></select></td><td class="score-cell">—</td><td><textarea aria-label="Активності для покращення" placeholder="Що зробити, хто відповідає, до якого строку?"></textarea></td><td><button class="danger" type="button" onclick="removeRow(this)" aria-label="Видалити критерій">Видалити</button></td></tr>
+<tr><td><input aria-label="Критерій" list="criteria-options" value="Надійність поставок"></td><td><textarea aria-label="Міра / джерело">Частка замовлень OTIF (вчасно й повністю); журнал замовлень. Визначте ціль і пороги балів.</textarea></td><td><input class="number weight" type="number" min="0" max="100" step="1" value="30" aria-label="Вага, відсотків"></td><td><select class="number points" aria-label="Оцінка за шкалою від 0 до 5"><option value="">—</option><option value="0">0</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option></select></td><td class="score-cell">—</td><td><textarea aria-label="Активності для покращення" placeholder="Що зробити, хто відповідає, до якого строку?"></textarea></td><td><button class="danger" type="button" onclick="removeRow(this)" aria-label="Видалити критерій">Видалити</button></td></tr>
+<tr><td><input aria-label="Критерій" list="criteria-options" value="Комунікація та реагування"></td><td><textarea aria-label="Міра / джерело">Погоджена шкала за прикладами реагування; журнал звернень і відгуки користувачів.</textarea></td><td><input class="number weight" type="number" min="0" max="100" step="1" value="10" aria-label="Вага, відсотків"></td><td><select class="number points" aria-label="Оцінка за шкалою від 0 до 5"><option value="">—</option><option value="0">0</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option></select></td><td class="score-cell">—</td><td><textarea aria-label="Активності для покращення" placeholder="Що зробити, хто відповідає, до якого строку?"></textarea></td><td><button class="danger" type="button" onclick="removeRow(this)" aria-label="Видалити критерій">Видалити</button></td></tr>
+<tr><td><input aria-label="Критерій" list="criteria-options" value="Ціна та комерційні умови"></td><td><textarea aria-label="Міра / джерело">Відхилення рахунків і додаткових витрат від погоджених умов; договір та фінансові дані.</textarea></td><td><input class="number weight" type="number" min="0" max="100" step="1" value="10" aria-label="Вага, відсотків"></td><td><select class="number points" aria-label="Оцінка за шкалою від 0 до 5"><option value="">—</option><option value="0">0</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option></select></td><td class="score-cell">—</td><td><textarea aria-label="Активності для покращення" placeholder="Що зробити, хто відповідає, до якого строку?"></textarea></td><td><button class="danger" type="button" onclick="removeRow(this)" aria-label="Видалити критерій">Видалити</button></td></tr>
+<tr><td><input aria-label="Критерій" list="criteria-options" value="Докази виконання та звітність"></td><td><textarea aria-label="Міра / джерело">Своєчасність і повнота актів та звітів; реєстр договірної звітності.</textarea></td><td><input class="number weight" type="number" min="0" max="100" step="1" value="10" aria-label="Вага, відсотків"></td><td><select class="number points" aria-label="Оцінка за шкалою від 0 до 5"><option value="">—</option><option value="0">0</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option></select></td><td class="score-cell">—</td><td><textarea aria-label="Активності для покращення" placeholder="Що зробити, хто відповідає, до якого строку?"></textarea></td><td><button class="danger" type="button" onclick="removeRow(this)" aria-label="Видалити критерій">Видалити</button></td></tr>
+</tbody>
+<tfoot><tr><td colspan="2">Разом</td><td id="weight-total">100%</td><td colspan="2">Підсумок із 100: <span id="score-total">—</span></td><td colspan="2">З’явиться після оцінки всіх критеріїв і розподілу 100% ваги</td></tr></tfoot>
+</table></div>
+<div class="actions"><button type="button" onclick="addRow()">＋ Додати критерій</button><button type="button" class="secondary save-button" onclick="saveGroup()">Зберегти результат групи</button><button type="button" class="secondary" onclick="window.print()">Друк / PDF</button><span class="status" aria-live="polite">Готово до локального введення</span></div>
+<p class="guidance"><b>Шкала:</b> 0 — зобов’язання не виконано або доказів немає; 1 — суттєво нижче вимоги; 2 — нижче цілі; 3 — ціль виконано; 4 — ціль перевищено; 5 — значно перевищено, ефект підтверджено. Для кількісного KPI наперед задайте межі балів; для якісного — приклади спостережуваної поведінки як доказ. <b>Формула:</b> вага (%) × бал ÷ 5. Наприклад, вага 40% і бал 4 дають 32 зважені бали. Активність має містити дію, відповідального та строк.</p>
+</section><section id="panel-4" role="region" aria-label="Форма оцінки групи 4" hidden>
+<div class="meta">
+<div class="field"><label for="supplier-4">Постачальник</label><input id="supplier-4" data-field="supplier" placeholder="Введіть назву постачальника"></div>
+<div class="field"><label for="cpv-4">Категорія закупівлі · CPV (ДК 021:2015)</label><input id="cpv-4" data-field="cpv" placeholder="Введіть код і назву категорії"><a class="cpv-help" href="https://radnuk.com.ua/poshuk-dk-021-2015/" target="_blank" rel="noopener">Знайти код у базі CPV (ДК 021:2015)</a></div>
+<div class="field"><label for="type-4">Тип оцінки</label><select id="type-4" data-field="type"><option>Поточна річна оцінка</option></select></div>
+</div>
+<div class="table-wrap"><table>
+<colgroup><col style="width:15%"><col style="width:19%"><col style="width:8%"><col style="width:9%"><col style="width:10%"><col style="width:29%"><col style="width:10%"></colgroup>
+<thead><tr><th>Критерій</th><th>Показник, ціль і доказ</th><th>Вага, %</th><th>Бал, 0–5</th><th>Зважений бал</th><th>Активності для покращення</th><th>Дія</th></tr></thead>
+<tbody data-rows>
+<tr><td><input aria-label="Критерій" list="criteria-options" value="Якість"></td><td><textarea aria-label="Міра / джерело">Частка отриманих замовлень, що відповідають специфікації; акти приймання й реєстр претензій. Визначте ціль і пороги балів.</textarea></td><td><input class="number weight" type="number" min="0" max="100" step="1" value="40" aria-label="Вага, відсотків"></td><td><select class="number points" aria-label="Оцінка за шкалою від 0 до 5"><option value="">—</option><option value="0">0</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option></select></td><td class="score-cell">—</td><td><textarea aria-label="Активності для покращення" placeholder="Що зробити, хто відповідає, до якого строку?"></textarea></td><td><button class="danger" type="button" onclick="removeRow(this)" aria-label="Видалити критерій">Видалити</button></td></tr>
+<tr><td><input aria-label="Критерій" list="criteria-options" value="Надійність поставок"></td><td><textarea aria-label="Міра / джерело">Частка замовлень OTIF (вчасно й повністю); журнал замовлень. Визначте ціль і пороги балів.</textarea></td><td><input class="number weight" type="number" min="0" max="100" step="1" value="30" aria-label="Вага, відсотків"></td><td><select class="number points" aria-label="Оцінка за шкалою від 0 до 5"><option value="">—</option><option value="0">0</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option></select></td><td class="score-cell">—</td><td><textarea aria-label="Активності для покращення" placeholder="Що зробити, хто відповідає, до якого строку?"></textarea></td><td><button class="danger" type="button" onclick="removeRow(this)" aria-label="Видалити критерій">Видалити</button></td></tr>
+<tr><td><input aria-label="Критерій" list="criteria-options" value="Комунікація та реагування"></td><td><textarea aria-label="Міра / джерело">Погоджена шкала за прикладами реагування; журнал звернень і відгуки користувачів.</textarea></td><td><input class="number weight" type="number" min="0" max="100" step="1" value="10" aria-label="Вага, відсотків"></td><td><select class="number points" aria-label="Оцінка за шкалою від 0 до 5"><option value="">—</option><option value="0">0</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option></select></td><td class="score-cell">—</td><td><textarea aria-label="Активності для покращення" placeholder="Що зробити, хто відповідає, до якого строку?"></textarea></td><td><button class="danger" type="button" onclick="removeRow(this)" aria-label="Видалити критерій">Видалити</button></td></tr>
+<tr><td><input aria-label="Критерій" list="criteria-options" value="Ціна та комерційні умови"></td><td><textarea aria-label="Міра / джерело">Відхилення рахунків і додаткових витрат від погоджених умов; договір та фінансові дані.</textarea></td><td><input class="number weight" type="number" min="0" max="100" step="1" value="10" aria-label="Вага, відсотків"></td><td><select class="number points" aria-label="Оцінка за шкалою від 0 до 5"><option value="">—</option><option value="0">0</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option></select></td><td class="score-cell">—</td><td><textarea aria-label="Активності для покращення" placeholder="Що зробити, хто відповідає, до якого строку?"></textarea></td><td><button class="danger" type="button" onclick="removeRow(this)" aria-label="Видалити критерій">Видалити</button></td></tr>
+<tr><td><input aria-label="Критерій" list="criteria-options" value="Докази виконання та звітність"></td><td><textarea aria-label="Міра / джерело">Своєчасність і повнота актів та звітів; реєстр договірної звітності.</textarea></td><td><input class="number weight" type="number" min="0" max="100" step="1" value="10" aria-label="Вага, відсотків"></td><td><select class="number points" aria-label="Оцінка за шкалою від 0 до 5"><option value="">—</option><option value="0">0</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option></select></td><td class="score-cell">—</td><td><textarea aria-label="Активності для покращення" placeholder="Що зробити, хто відповідає, до якого строку?"></textarea></td><td><button class="danger" type="button" onclick="removeRow(this)" aria-label="Видалити критерій">Видалити</button></td></tr>
+</tbody>
+<tfoot><tr><td colspan="2">Разом</td><td id="weight-total">100%</td><td colspan="2">Підсумок із 100: <span id="score-total">—</span></td><td colspan="2">З’явиться після оцінки всіх критеріїв і розподілу 100% ваги</td></tr></tfoot>
+</table></div>
+<div class="actions"><button type="button" onclick="addRow()">＋ Додати критерій</button><button type="button" class="secondary save-button" onclick="saveGroup()">Зберегти результат групи</button><button type="button" class="secondary" onclick="window.print()">Друк / PDF</button><span class="status" aria-live="polite">Готово до локального введення</span></div>
+<p class="guidance"><b>Шкала:</b> 0 — зобов’язання не виконано або доказів немає; 1 — суттєво нижче вимоги; 2 — нижче цілі; 3 — ціль виконано; 4 — ціль перевищено; 5 — значно перевищено, ефект підтверджено. Для кількісного KPI наперед задайте межі балів; для якісного — приклади спостережуваної поведінки як доказ. <b>Формула:</b> вага (%) × бал ÷ 5. Наприклад, вага 40% і бал 4 дають 32 зважені бали. Активність має містити дію, відповідального та строк.</p>
+</section>
+<section class="group-results"><h2>Результати всіх груп</h2><p class="results-note">Розгорніть потрібну групу. Довгу таблицю прокручуйте всередині блока; одночасно відкрита лише одна таблиця.</p><div class="results-list" data-results></div></section>
+
+<datalist id="criteria-options">
+<option value="Якість"></option><option value="Надійність поставок"></option><option value="Дотримання SLA"></option><option value="Задоволеність замовника"></option><option value="Комунікація та реагування"></option><option value="Ресурси й експертиза у виконанні"></option><option value="Інноваційність"></option><option value="Додаткова цінність співпраці"></option><option value="Ціна та комерційні умови"></option><option value="Докази виконання та звітність"></option>
+</datalist>
+<footer class="footer"><span>IPSM | ОЦІНКА ТА АУДИТ ПОСТАЧАЛЬНИКІВ</span><span>09</span></footer>
+</main>
+<script>
+let activeGroup=1;
+const $=(q,root=document)=>root.querySelector(q);
+const API_BASE='https://supplier-evaluation-sync.ukrsedo-e2e.workers.dev';
+const $sync=$('#sync-status');
+function setSync(message,error=false){$sync.textContent=message;$sync.classList.toggle('error',error)}
+function apiReady(){return Boolean(API_BASE)}
+document.querySelectorAll('.save-button').forEach(b=>b.disabled=!apiReady());
+document.querySelectorAll('[id^="panel-"] .status').forEach(s=>{s.textContent='Готова до введення й збереження для всіх груп';});
+function panel(){return $('#panel-'+activeGroup)}
+function switchGroup(n){activeGroup=Number(n);$('#group-select').value=String(activeGroup);for(let i=1;i<=4;i++)$('#panel-'+i).hidden=i!==activeGroup;recalc()}
+$('#group-select').addEventListener('change',e=>switchGroup(e.target.value));
+function rows(){return [...panel().querySelectorAll('[data-rows] tr')]}
+function recalc(){const p=panel();let weights=0,total=0,scored=0;rows().forEach(row=>{const w=Number($('.weight',row).value)||0;const raw=$('.points',row).value;const points=raw===''?null:Number(raw);weights+=w;const val=points===null?null:w*points/5;$('.score-cell',row).textContent=val===null?'—':val.toFixed(1);if(val!==null){total+=val;scored++}});const wt=$('#weight-total',p);wt.textContent=weights+'%';wt.className=weights===100?'ok':'warning';$('#score-total',p).textContent=(scored===rows().length&&rows().length>0&&weights===100)?total.toFixed(1):'—';}
+function addRow(){const tr=document.createElement('tr');tr.innerHTML='<td><input aria-label="Критерій" list="criteria-options" placeholder="Назва критерію"></td><td><textarea aria-label="Міра / джерело" placeholder="Показник, шкала або джерело даних"></textarea></td><td><input class="number weight" type="number" min="0" max="100" step="1" value="0" aria-label="Вага, відсотків"></td><td><select class="number points" aria-label="Оцінка за шкалою від 0 до 5"><option value="">—</option><option value="0">0</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option></select></td><td class="score-cell">—</td><td><textarea aria-label="Активності для покращення" placeholder="Дія, відповідальний, строк"></textarea></td><td><button class="danger" type="button" onclick="removeRow(this)" aria-label="Видалити критерій">Видалити</button></td>'; $('[data-rows]',panel()).append(tr);recalc()}
+function removeRow(btn){btn.closest('tr').remove();recalc()}
+function snapshot(){const p=panel();return {supplier:$('[data-field="supplier"]',p).value,cpv:$('[data-field="cpv"]',p).value,type:$('[data-field="type"]',p).value,criteria:rows().map(r=>({criterion:$('td:nth-child(1) input',r).value,measure:$('td:nth-child(2) textarea',r).value,weight:Number($('.weight',r).value)||0,points:$('.points',r).value===''?null:Number($('.points',r).value),weighted:$('.score-cell',r).textContent,improvement:$('td:nth-child(6) textarea',r).value})),weightTotal:rows().reduce((s,r)=>s+(Number($('.weight',r).value)||0),0),score:$('#score-total',p).textContent}}
+async function saveGroup(){
+ if(!apiReady()){setSync('Спільна сесія не підключена: результат не збережено.',true);$('.status',panel()).textContent='Збереження недоступне без онлайн-сесії';return}
+ const data=snapshot();data.group=activeGroup;
+ if(!data.supplier.trim()){alert('Вкажіть назву постачальника.');return}
+ if(!data.cpv.trim()){alert('Вкажіть категорію закупівлі.');return}
+ if(data.weightTotal!==100){alert('Розподіліть рівно 100% ваги між критеріями.');return}
+ if(data.criteria.some(c=>c.points===null)){alert('Виставте оцінку за кожним критерієм перед збереженням.');return}
+ $('.status',panel()).textContent='Зберігаю локальний результат…';
+ try{
+  const response=await localFetch(API_BASE+'/api/groups/'+activeGroup,{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({data})});
+  if(!response.ok)throw new Error('HTTP '+response.status);
+  $('.status',panel()).textContent='Результат збережено в цьому браузері';
+  setSync('Локальна сесія активна. Результати доступні всім групам у цьому браузері.');
+  await refreshResults()
+ }catch(e){$('.status',panel()).textContent='Не вдалося зберегти';setSync('Не вдалося зберегти результат у браузері.',true)}
+}
+function esc(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+let lastResultsSignature=null;
+function renderResults(groups){
+ const previousOpen=new Set([...document.querySelectorAll('[data-results] .group-result')].filter(card=>card.querySelector('details')?.open).map(card=>String(card.dataset.group)));
+ const cards=(groups||[]).map(({group,data,updatedAt})=>'<article class="group-result" data-group="'+esc(group)+'"><h3>Група '+esc(group)+' · '+esc(data.supplier||'Постачальник не вказаний')+'</h3><p><b>CPV:</b> '+esc(data.cpv||'не вказано')+' · <b>Оцінка:</b> '+esc(data.type||'Поточна річна оцінка')+' · <b>Зважений результат:</b> '+esc(data.score)+' / 100'+(updatedAt?' · <b>Збережено:</b> '+esc(new Date(updatedAt).toLocaleTimeString('uk-UA',{hour:'2-digit',minute:'2-digit'})):'')+'</p><button type="button" class="delete-result" data-delete-group="'+esc(group)+'" aria-label="Видалити результат групи '+esc(group)+'">Видалити результат</button><details'+(previousOpen.has(String(group))?' open':'')+'><summary>Критерії, бали та активності</summary><div class="table-wrap"><table><thead><tr><th>Критерій</th><th>Показник і доказ</th><th>Вага</th><th>Бал 0–5</th><th>Зважені бали</th><th>Активність для покращення</th></tr></thead><tbody>'+((data.criteria||[]).map(c=>'<tr><td>'+esc(c.criterion)+'</td><td>'+esc(c.measure)+'</td><td>'+esc(c.weight)+'%</td><td>'+esc(c.points)+'</td><td>'+esc(c.weighted)+'</td><td>'+esc(c.improvement)+'</td></tr>').join(''))+'</tbody></table></div></details></article>').join('');
+ const signature=JSON.stringify(groups||[]);
+ if(signature===lastResultsSignature)return;
+ lastResultsSignature=signature;
+ const deck=$('.deck'),scrollTop=deck?.scrollTop||0;
+ document.querySelectorAll('[data-results]').forEach(host=>{host.innerHTML=cards||'<p>Ще немає збережених результатів. Тут з’явиться оцінка кожної групи після натискання «Зберегти результат групи».</p>'});
+ if(deck)deck.scrollTop=scrollTop;
+}
+async function refreshResults(){
+ if(!apiReady())return;
+ try{const r=await localFetch(API_BASE+'/api/results',{cache:'no-store'});if(!r.ok)throw new Error('HTTP '+r.status);const payload=await r.json();renderResults(payload.groups||[]);setSync('Локальна сесія активна. Результати доступні всім групам у цьому браузері.')}
+ catch(e){setSync('Локальні результати недоступні.',true)}
+}
+document.querySelector('[data-results]').addEventListener('toggle',e=>{
+ const details=e.target;
+ if(!(details instanceof HTMLDetailsElement)||!details.open)return;
+ document.querySelectorAll('[data-results] details[open]').forEach(other=>{if(other!==details)other.open=false});
+ requestAnimationFrame(()=>details.scrollIntoView({behavior:'smooth',block:'start'}));
+},true);
+document.querySelector('[data-results]').addEventListener('click',async e=>{
+ const button=e.target.closest('[data-delete-group]');if(!button)return;
+ const group=Number(button.dataset.deleteGroup);
+ const card=button.closest('.group-result');
+ const supplier=card?.querySelector('h3')?.textContent||('Група '+group);
+ if(!confirm('Видалити зі спільного екрана результат «'+supplier+'»? Це не можна скасувати.'))return;
+ button.disabled=true;setSync('Видаляю результат групи '+group+'…');
+ try{
+  const response=await localFetch(API_BASE+'/api/groups/'+group,{method:'DELETE'});
+  if(!response.ok)throw new Error('HTTP '+response.status);
+  await refreshResults();setSync('Результат групи '+group+' видалено зі спільного екрана.');
+ }catch(error){button.disabled=false;setSync('Не вдалося видалити результат. Перевірте з’єднання й повторіть спробу.',true)}
+});
+document.addEventListener('input',e=>{if(e.target.closest('[id^="panel-"]')){recalc();$('.status',panel()).textContent='Є незбережені зміни'}});document.addEventListener('change',e=>{if(e.target.matches('[data-field="type"]'))recalc()});
+recalc();
+if(apiReady()){setSync('Відкриваю локальну сесію…');refreshResults();setInterval(refreshResults,4000)}
+
+</script>
+<script src="dictionary.js"></script><script src="localize.js"></script></body>
+</html>
+
