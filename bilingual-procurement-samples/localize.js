@@ -12,8 +12,9 @@ function translate(s){
  if(exact)result=result.replaceAll(exact,dict[exact]);
  const fragments=native==='en'?
   [['Selected:','Обрано:'],[' / 4 selected',' / 4 обрано'],[' mapped.',' зіставлено.'],['Wrong. ','Неправильно. '],[' wrong mapping',' помилкових зіставлень'],[' group',' груп'],[' saving',' економії'],['/month','/місяць'],['Reset','Скинути'],['Original source','Першоджерело']]:
-  [['Сума ваг:','Total weight:'],['Оцінку змінено. Натисніть «Розрахувати рейтинг».','Rating changed. Select Calculate ranking.'],['Рейтинг розраховано. Після зміни ваг або оцінок натисніть кнопку повторно.','Ranking calculated. Recalculate after changing weights or ratings.'],['Оберіть важливість, залежність і ризики для кожного постачальника, потім натисніть кнопку ще раз.','Select importance, dependence and risk for each supplier, then calculate again.'],['Загалом','Total'],['Група ','Group '],['Скинути','Reset']];
+  [['Сума ваг:','Total weight:'],['Оцінку змінено. Натисніть «Розрахувати рейтинг».','Rating changed. Select Calculate ranking.'],['Рейтинг розраховано. Після зміни ваг або оцінок натисніть кнопку повторно.','Ranking calculated. Recalculate after changing weights or ratings.'],['Оберіть важливість, залежність і ризики для кожного постачальника, потім натисніть кнопку ще раз.','Select importance, dependence and risk for each supplier, then calculate again.'],['Загалом','Total'],[' бала.',' points.'],[' балів.',' points.'],['Локальна сесія','Local session'],['Група ','Group '],['Скинути','Reset']];
  for(const [a,b] of fragments)if(result.includes(a))result=result.replaceAll(a,b);
+ if(native==='uk'&&language==='en')result=result.replace(/(\d),(\d)/g,'$1.$2');
  return result;
 }
 function translated(s){const m=s.match(/^(\s*)([\s\S]*?)(\s*)$/);return m[1]+translate(m[2])+m[3]}
