@@ -1,7 +1,8 @@
 /* Local-only classroom storage for the replicated exercises. */
 (function(){
-const read=(key,fallback)=>{try{return JSON.parse(sessionStorage.getItem(key))??fallback}catch{return fallback}};
-const write=(key,value)=>{try{sessionStorage.setItem(key,JSON.stringify(value))}catch{throw Error('Local session storage is unavailable')}};
+const memory=new Map();
+const read=(key,fallback)=>{try{return JSON.parse(sessionStorage.getItem(key))??memory.get(key)??fallback}catch{return memory.get(key)??fallback}};
+const write=(key,value)=>{memory.set(key,value);try{sessionStorage.setItem(key,JSON.stringify(value))}catch{}};
 const aiKey='procurement-sample-ai-board-v1',auditKey='procurement-sample-audit-board-v1';
 const response=body=>({ok:true,status:200,json:async()=>body});
 window.localFetch=async function(url,options={}){
