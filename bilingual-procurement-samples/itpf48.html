@@ -1,0 +1,250 @@
+<!doctype html><html lang="en"><head><script src="local-store.js"></script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+ <title>Slide 48 — Technology Procurement Framework AI</title>
+ <style>
+ *{box-sizing:border-box} :root{--navy:#003b70;--blue:#0078d7;--cyan:#00b7d2;--orange:#ec6200;--ink:#21384b;--muted:#52697b;--line:#c8d8e4;--soft:#edf6fa}
+ body{margin:0;background:#e8eef3;color:var(--ink);font:16px/1.45 Arial,Helvetica,sans-serif}
+ main{max-width:1500px;margin:auto;padding:clamp(10px,2vw,28px)}
+ .shell{background:white;border:1px solid var(--line);border-radius:15px;overflow:hidden;box-shadow:0 12px 35px #002b5217}
+ header{padding:clamp(17px,3vw,36px);background:#fff;border-top:7px solid var(--navy)}
+ .eyebrow{font-size:13px;font-weight:bold;letter-spacing:.06em;color:#007b98;text-transform:none}
+ h1,h2,h3,p{margin:0}h1{font-size:clamp(27px,3.3vw,52px);line-height:1.1;color:var(--navy);margin:7px 0}
+ h2{font-size:clamp(23px,2.3vw,34px);color:var(--navy);margin-bottom:8px}h3{color:var(--navy);font-size:19px}
+ .muted{color:var(--muted)}nav{display:flex;flex-wrap:wrap;gap:8px;padding:0 clamp(17px,3vw,36px) 14px;border-bottom:1px solid var(--line)}
+ button{font:inherit;font-weight:700;cursor:pointer;color:var(--navy);background:white;border:1px solid var(--line);border-radius:8px;padding:9px 15px}
+ button.chosen,.primary{background:var(--navy);color:white;border-color:var(--navy)}button:disabled{opacity:.5;cursor:not-allowed}
+ button:focus-visible,summary:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+ [hidden]{display:none!important}.panel{padding:clamp(17px,3vw,36px)}
+ .framework{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:20px}
+ .box{border:2px solid #a7c4d7;border-radius:12px;overflow:hidden;display:flex;flex-direction:column}
+ .box h3{padding:12px 15px;background:var(--navy);color:white}.box:first-child h3{background:#008fa9}.box:last-child h3{background:var(--orange)}
+ .box .inside{padding:15px;flex:1}.box ul{padding-left:20px;margin:12px 0}.box li{margin:8px 0}
+ .takeaway{margin-top:18px;padding:14px;border-left:4px solid var(--blue);background:var(--soft);font-weight:bold;color:var(--navy)}
+ details{border-bottom:1px solid var(--line)}summary{list-style:none;display:grid;grid-template-columns:32px 1fr auto 28px;gap:10px;align-items:center;padding:14px 4px;cursor:pointer}
+ summary::-webkit-details-marker{display:none}.number{font-weight:700;color:#0085a3}.badge{font-size:13px;color:var(--navy);background:var(--soft);border-radius:18px;padding:5px 9px;font-weight:700}
+ .plus{width:27px;height:27px;display:grid;place-items:center;border:1px solid var(--line);border-radius:50%;color:var(--navy);font-size:20px}
+ .plus:after{content:"+"}details[open] .plus:after{content:"−"}.expanded{padding:0 38px 14px 46px;color:var(--muted)}
+ .expanded p{margin:5px 0}a{color:#0066a6}.step{border:1px solid var(--line);border-radius:12px;margin-top:15px;padding:clamp(13px,2vw,22px)}
+ .step h3{display:flex;gap:10px;align-items:center;margin-bottom:7px}.stepNo{border-radius:50%;background:var(--navy);color:white;min-width:29px;height:29px;display:grid;place-items:center;font-size:15px}
+ .metrics,.results{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:12px 0}
+ .metric{background:var(--soft);border-radius:8px;padding:10px}.metric strong{display:block;color:var(--navy);font-size:clamp(19px,2.2vw,29px)}.metric span{font-size:13px;color:var(--muted)}
+ .options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:12px 0}
+ .option{display:flex;gap:9px;align-items:flex-start;border:1px solid var(--line);border-radius:8px;padding:9px;cursor:pointer}
+ .option:has(input:checked){background:var(--soft);border-color:var(--blue)}input[type=checkbox]{width:18px;height:18px;accent-color:var(--blue);flex-shrink:0}
+ .scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;text-align:left;margin-top:9px}td,th{border-bottom:1px solid var(--line);padding:9px;vertical-align:top}th{font-size:13px;color:var(--muted)}
+ select,input[type=text],textarea{font:inherit;border:1px solid #a8bbca;border-radius:7px;padding:9px;max-width:100%;color:var(--ink);background:white}
+ select{min-width:190px;width:100%}label.field{display:block;margin-top:10px;font-weight:700}label.field input,label.field textarea{display:block;width:100%;margin-top:4px;font-weight:400}
+ .results{grid-template-columns:repeat(3,minmax(0,1fr))}.controls{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+ .riskGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:12px}.riskCard{border:1px solid var(--line);border-radius:8px;padding:9px;min-width:0}.riskCard label{display:block;font-weight:700;margin-bottom:5px}.riskCard select{min-width:0;width:100%;font-size:14px}.riskActive{background:var(--soft);border-color:var(--blue)}.riskCard select:disabled{opacity:.55}
+ .slideLayout{display:block}.slideContent{min-width:0}.jointBoard{margin:16px 0 0;border:2px solid #a7c4d7;border-radius:12px;padding:clamp(10px,1.4vw,20px);background:#fff;min-width:0;overflow-wrap:anywhere}.jointBoard input{font-size:13px;width:100%}.jointBoard .takeaway{margin-top:10px}.jointBoard h2{font-size:clamp(20px,2vw,30px)}.boardCard{border-left:4px solid var(--blue);background:#f3f8fb;padding:12px 15px;margin-top:10px;border-radius:5px}.boardCard ul{margin:8px 0;padding-left:20px}.boardSaving{font-weight:700;color:#086b67}
+ .foot{border-top:1px solid var(--line);padding:13px clamp(17px,3vw,36px);display:flex;justify-content:space-between;color:var(--muted);font-size:13px}
+ @media(max-width:600px){.slideLayout{grid-template-columns:1fr}.jointBoard{margin:0 12px 12px}}
+ @media(max-width:700px){.framework,.options,.results,.riskGrid{grid-template-columns:1fr}.metrics{grid-template-columns:repeat(2,1fr)}summary{grid-template-columns:24px 1fr 26px;gap:5px}.badge{grid-column:2;grid-row:2;justify-self:start}.plus{grid-column:3;grid-row:1/3}.expanded{padding:0 5px 12px 29px}}
+ 
+ .deckLogo{position:absolute;right:3%;top:12%;width:10%;height:auto}
+ header{position:relative;padding-right:15%}nav{position:sticky;top:0;z-index:3;background:white;padding-top:8px}
+ .originalFramework .stageband{display:grid;grid-template-columns:2fr 1fr;gap:12px;margin-bottom:10px}
+ .originalFramework .demandBand,.originalFramework .commercialBand{padding:10px;text-align:center;background:var(--navy);color:white;border-radius:8px;font-weight:800;text-transform:uppercase}
+ .originalFramework .commercialBand{background:var(--blue)}
+ .originalFramework .cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+ .originalFramework .col{border:2px solid var(--line);border-radius:10px;overflow:hidden;display:flex;flex-direction:column}
+ .originalFramework .colHead{padding:10px 13px;color:white;font-size:clamp(18px,1.6vw,28px);font-weight:800;background:var(--navy)}
+ .originalFramework .col:first-child .colHead{background:#008fa9}.originalFramework .col:last-child .colHead{background:var(--blue)}
+ .originalFramework .q{padding:9px 13px;background:var(--soft);font-weight:700;color:var(--navy)}
+ .originalFramework ul{padding:0 16px 0 30px;flex:1;margin:12px 0}.originalFramework li{margin:7px 0}
+ .originalFramework .toolkit{padding:10px 13px;background:var(--soft);border-top:1px solid var(--line);font-size:.9em;font-weight:700}
+ .originalFramework .flow{font-weight:800;color:var(--navy);text-align:center;margin-top:14px}
+ @media(max-width:700px){.originalFramework .cols{grid-template-columns:1fr}.originalFramework .stageband{grid-template-columns:1fr}}
+ .defaultAction{border:2px solid var(--blue);border-left:6px solid var(--blue);border-radius:12px;background:var(--soft);padding:clamp(14px,2vw,24px);margin:14px 0 20px}
+.defaultAction h3{font-size:clamp(20px,1.7vw,28px);margin:5px 0 8px}
+.defaultAction p{margin:6px 0 10px}.defaultBadge{font-weight:800;color:#006784;font-size:13px;letter-spacing:.04em}.defaultAction a{font-size:14px}
+ .calculationAssumptions > summary{display:flex;justify-content:space-between;gap:12px;align-items:center}
+ .calculationAssumptions .plus{flex:0 0 27px}
+</style></head><body><main><div class="shell">
+ <header><div class="eyebrow">Session 3 · Cloud Computing · Slide 48</div>
+ <h1>Technology Procurement Framework — AI</h1>
+ <p class="muted">AI demand can grow quickly because both usage and unit economics are variable.</p></header>
+ <nav aria-label="Slide sections" role="tablist">
+ <button role="tab" data-tab="framework" class="chosen" aria-selected="true">Framework</button>
+ <button role="tab" data-tab="actions" aria-selected="false">AI Cost Optimization Actions</button>
+ <button role="tab" data-tab="exercise" aria-selected="false">Group Exercise</button>
+ </nav>
+ <div class="slideLayout"><div class="slideContent"><section class="panel" data-panel="framework"><div class="originalFramework"><div class="stageband"><div class="demandBand">Demand Management</div><div class="commercialBand">Commercial Negotiation</div></div><div class="cols"><section class="col"><div class="colHead">Cost Management</div><div class="q">Make AI demand visible and attributable</div><ul><li>Inventory use cases, users, models and workload owners</li><li>Track token, request, compute and storage consumption</li><li>Set quotas, approval thresholds, budgets and alerts</li><li>Allocate cost through team-level showback or chargeback</li></ul><div class="toolkit">Toolkit: usage telemetry • quotas • approval thresholds • budgets/alerts • showback/chargeback</div></section><section class="col"><div class="colHead">Cost Optimization</div><div class="q">Use the least-cost approach that still works</div><ul><li>Match the model to task complexity</li><li>Shorten prompts and trim unnecessary context</li><li>Cache repeated outputs and batch/reuse requests where appropriate</li><li>Remove unnecessary calls before scaling the workflow</li></ul><div class="toolkit">Toolkit: model-to-task routing • prompt/context control • caching • batching • call elimination</div></section><section class="col"><div class="colHead">Commercial Levers</div><div class="q">Protect economics as AI usage evolves</div><ul><li>Negotiate token / unit pricing and volume tiers</li><li>Challenge committed spend and preserve flexibility between models</li><li>Cover future models, support and professional services</li><li>Protect data use, ownership, IP position, portability and exit rights</li></ul><div class="toolkit">Toolkit: unit rates • commitments • future-model terms • data / IP • exit rights</div></section></div></div><div class="flow">Do not negotiate large AI commitments against an immature use-case and consumption forecast.</div></section>
+ <section class="panel" data-panel="actions" hidden><h2>AI Cost Optimization Actions</h2>
+ <p class="muted">Start with model and reasoning effort selection. Then reduce unnecessary computation and context while protecting evaluation quality.</p>
+ <article class="defaultAction" aria-labelledby="defaultActionTitle">
+ <p class="defaultBadge">Default action</p>
+ <h3 id="defaultActionTitle">Match the model and reasoning effort to the task</h3>
+ <p>Choose the least costly model and reasoning effort that meet the required quality and reliability. Increase effort for complex or high-risk decisions.</p>
+ <p><strong>Example</strong> — Use a lightweight model to extract supplier data. Use a stronger reasoning model to assess conflicting evidence in a strategic sourcing decision.</p>
+ <a href="https://developers.openai.com/api/docs/guides/model-selection" target="_blank" rel="noopener noreferrer">OpenAI model-selection guidance ↗</a>
+ </article>
+ <p class="muted">Open each + for the explanation, calculation and source.</p><div id="actionList"></div>
+ <p class="muted" style="margin-top:15px">* Published result for one workflow. Other percentages are illustrative and apply to the affected token category. Savings overlap and cannot be added.</p></section>
+ <section class="panel" data-panel="exercise" hidden><h2>Group Exercise</h2>
+ <p class="muted">Reduce the AI cost of supplier evaluation. Work in groups of 3–5. Allow 20 minutes.</p>
+ <div class="step"><h3><span class="stepNo">1</span>Review the current workload</h3>
+ <p>Evaluate 100 supplier proposals each month. Aim for at least 40% lower AI cost while protecting evaluation quality.</p>
+ <div class="metrics"><div class="metric"><strong>20,000</strong><span>Input tokens per proposal</span></div><div class="metric"><strong>5,000</strong><span>Output tokens per proposal</span></div><div class="metric"><strong>$3 / $15</strong><span>Input / output per million</span></div><div class="metric"><strong>$13.50</strong><span>Current monthly cost</span></div></div></div>
+ <div class="step"><h3><span class="stepNo">2</span>Select four actions</h3><p>Choose four actions your group would implement. Uncheck an action to change your selection.</p>
+ <p class="badge" id="selectedCount" aria-live="polite"></p><div class="options" id="options"></div></div>
+ <div class="step"><h3><span class="stepNo">3</span>Select a risk for each action</h3><p>Choose one potential risk for each action selected in Step 2. Only your selected actions appear here.</p>
+ <div id="riskRows" class="riskGrid"></div></div>
+ <div class="step"><h3><span class="stepNo">4</span>Review automatic savings</h3><p>The table updates as you select actions.</p>
+ <div class="scroll"><table><thead><tr><th>Monthly measure</th><th>Current</th><th>Optimised</th></tr></thead><tbody id="compare"></tbody></table></div>
+ <div class="results" aria-live="polite"><div class="metric"><strong id="savingPct"></strong><span>Cost reduction</span></div><div class="metric"><strong id="savingMonth"></strong><span>Monthly saving</span></div><div class="metric"><strong id="savingYear"></strong><span>Annual saving</span></div></div>
+ <p id="target" class="takeaway"></p><details class="calculationAssumptions"><summary><span>Calculation assumptions</span><span class="plus" aria-hidden="true"></span></summary>
+ <p class="muted">The exercise applies each action's assumed reduction to the remaining input and output tokens. Cost uses the illustrative rates above. Annual saving assumes 12 identical months. These rates and action effects are teaching assumptions. Implementation and review costs are excluded.</p></details></div>
+ <div class="step"><h3><span class="stepNo">5</span>Submit to the joint board</h3>
+ <p>Enter your group name and one quality safeguard. Submit your decision for the class to compare.</p>
+ <label class="field">Group name<input type="text" id="groupName" maxlength="40" placeholder="Group A"></label>
+ <label class="field">Quality safeguard<textarea id="safeguard" rows="3" maxlength="250" placeholder="How will you protect evaluation accuracy?"></textarea></label>
+ <div class="controls"><button class="primary" id="submitGroup" disabled>Submit to joint board</button><button id="resetGroup">Clear selection</button></div>
+ <p id="submitStatus" role="status"></p></div>
+ <aside class="jointBoard" aria-label="Joint board"><h2>Joint Board</h2><p class="muted">Submitted group decisions, risks and savings appear here.</p>
+ 
+ <p class="takeaway" id="boardCount"></p>
+ <p id="boardStatus" class="muted" role="status"></p><div id="boardRows" aria-live="polite"></div></aside></section></div></div>
+ <footer class="foot"><span>Technology (IT) Procurement Foundations</span><span>48</span></footer>
+ </div></main><script>(function slide48Client(actions,details,mag) {
+ const by=id=>document.getElementById(id);
+ const el=(tag,text,cls)=>{const x=document.createElement(tag);if(text!==undefined)x.textContent=text;if(cls)x.className=cls;return x};
+ const money=n=>n.toLocaleString("en-US",{style:"currency",currency:"USD"});
+ const number=n=>Math.round(n).toLocaleString("en-US");
+ const session='local-sample';
+ const API="https://itpf-live-responses.ukrsedo-e2e.workers.dev",QUESTION="slide48-group-exercise";
+ function unpack(record){
+  try{
+   const [group,packed,safeguard]=JSON.parse(record.response);
+   if(typeof group!=="string"||typeof safeguard!=="string"||typeof packed!=="string"||packed.length!==8)return null;
+   const ids=[],risks={};
+   for(let i=0;i<8;i+=2){const id=Number(packed[i]),risk=Number(packed[i+1]);if(!Number.isInteger(id)||!actions[id]||!Number.isInteger(risk)||!actions[id].risks[risk])return null;ids.push(id);risks[id]=risk}
+   return {id:record.responseId,group,ids,risks,safeguard,time:record.submittedAt};
+  }catch{return null}
+ }
+ const resetIds=new Set();let lastSubmittedId=null;
+ let active="framework",selected=new Set(),risks={},own=[],lastEntries=[],timer=null,busy=false,submitted=false;
+ const ids=()=>[...selected].sort((a,b)=>a-b);
+ function calc(list){
+  let input=2000000,output=500000;
+  for(const id of list){input*=1-actions[id].input/100;output*=1-actions[id].output/100}
+  input=Math.round(input);output=Math.round(output);
+  const cost=input*3/1e6+output*15/1e6;
+  return {input,output,cost,saving:13.5-cost,percent:(1-cost/13.5)*100};
+ }
+ function tab(name){
+  active=name;
+  document.querySelectorAll("[data-panel]").forEach(p=>p.hidden=p.dataset.panel!==name);
+  document.querySelectorAll("[data-tab]").forEach(b=>{b.setAttribute("aria-selected",String(b.dataset.tab===name));b.classList.toggle("chosen",b.dataset.tab===name)});
+  if(timer){clearInterval(timer);timer=null}
+  if(name==="exercise"){loadBoard();timer=setInterval(()=>{if(!document.hidden)loadBoard()},15000)}
+ }
+ document.querySelectorAll("[data-tab]").forEach(b=>b.addEventListener("click",()=>tab(b.dataset.tab)));
+ const actionList=by("actionList");
+ actions.forEach((a,i)=>{
+  const d=el("details"),sum=el("summary"),num=el("span",String(i+1).padStart(2,"0"),"number"),name=el("strong",a.name),badge=el("span",mag[i],"badge"),plus=el("span",undefined,"plus");
+  plus.setAttribute("aria-hidden","true");sum.append(num,name,badge,plus);d.append(sum);
+  const body=el("div",undefined,"expanded");body.append(el("p",details[i][0]),el("p",details[i][1]));
+  if(details[i][2]){const link=el("a","Original source ↗");link.href=details[i][2];link.target="_blank";link.rel="noopener noreferrer";body.append(link)}
+  d.append(body);actionList.append(d);
+ });
+ function drawOptions(){
+  const area=by("options");area.replaceChildren();
+  actions.forEach((a,i)=>{
+   const label=el("label",undefined,"option"),check=el("input");check.type="checkbox";check.checked=selected.has(i);check.disabled=selected.size===4&&!check.checked;
+   label.append(check,el("span",(i+1)+". "+a.name));
+   check.addEventListener("change",()=>{
+    if(check.checked&&selected.size<4)selected.add(i);else if(!check.checked){selected.delete(i);delete risks[i]}
+    submitted=false;drawOptions();drawRisks();update();area.querySelectorAll("input")[i].focus();
+   });area.append(label);
+  });
+  by("selectedCount").textContent=selected.size+" / 4 selected";
+ }
+ function drawRisks(){
+  const area=by("riskRows");area.replaceChildren();
+  if(!selected.size){area.append(el("p","Select four actions in Step 2 to choose their risks.","muted"));return}
+  ids().forEach(id=>{
+   const a=actions[id];
+   const row=el("div",undefined,"riskCard riskActive");
+   const label=el("label",(id+1)+". "+a.name);
+   const select=el("select");select.id="risk-"+id;label.htmlFor=select.id;
+   const first=el("option","Select a risk");first.value="";select.append(first);
+   a.risks.forEach((risk,n)=>{const o=el("option",risk);o.value=String(n);select.append(o)});
+   select.value=risks[id]===undefined?"":String(risks[id]);
+   select.addEventListener("change",()=>{
+    if(select.value===""){delete risks[id];}
+    else{
+     risks[id]=Number(select.value);
+    }
+    submitted=false;drawOptions();drawRisks();update();by("risk-"+id).focus();
+   });
+   row.append(label,select);area.append(row);
+  });
+ }
+ function update(){
+  const r=calc(ids());const body=by("compare");body.replaceChildren();
+  [["Input tokens",number(2000000),number(r.input)],["Output tokens",number(500000),number(r.output)],["Monthly cost",money(13.5),money(r.cost)]].forEach(vals=>{const tr=el("tr");vals.forEach(v=>tr.append(el("td",v)));body.append(tr)});
+  by("savingPct").textContent=r.percent.toFixed(1)+"%";by("savingMonth").textContent=money(r.saving);by("savingYear").textContent=money(r.saving*12);
+  by("target").textContent=selected.size<4?"Select four actions to assess the target.":r.percent>=40?"40% target met under the exercise assumptions.":"Below the 40% target under the exercise assumptions.";
+  by("submitGroup").disabled=busy||submitted||selected.size!==4||ids().some(id=>risks[id]===undefined)||!by("groupName").value.trim()||!by("safeguard").value.trim();
+ }
+ ["groupName","safeguard"].forEach(id=>by(id).addEventListener("input",()=>{submitted=false;update()}));
+ function renderBoard(entries){
+  lastEntries=entries;
+  const merged=new Map([...entries,...own].filter(e=>!resetIds.has(e.id)).map(e=>[e.id,e]));const rows=[...merged.values()].sort((a,b)=>a.time.localeCompare(b.time));
+  by("boardCount").textContent=rows.length+" group"+(rows.length===1?"":"s");
+  const area=by("boardRows");area.replaceChildren();
+  if(!rows.length){area.append(el("p","Group decisions will appear here after submission.","muted"));return}
+  rows.forEach(e=>{
+   const card=el("article",undefined,"boardCard"),r=calc(e.ids);
+   card.append(el("h3",e.group),el("p",r.percent.toFixed(1)+"% saving · "+money(r.saving)+"/month","boardSaving"));
+   const ul=el("ul");
+   e.ids.forEach(id=>ul.append(el("li",actions[id].name+" — "+actions[id].risks[e.risks[id]])));
+   card.append(ul,el("p","Safeguard — "+e.safeguard));
+   const controls=el("div",undefined,"controls"),reset=el("button","Reset"),status=el("span",undefined,"muted");
+   reset.type="button";reset.setAttribute("aria-label","Reset answer for "+e.group);status.setAttribute("role","status");
+   reset.addEventListener("click",()=>resetAnswer(e,reset,status));controls.append(reset,status);card.append(controls);area.append(card);
+  });
+ }
+ async function loadBoard(){
+  try{
+   const response=await localFetch(API+"/responses?"+new URLSearchParams({sessionId:session,questionId:QUESTION}),{cache:"no-store"});
+   const data=await response.json();if(!response.ok||!data.success)throw Error(data.error||"Unable to load board.");
+   for(const record of data.responses){
+    try{const value=JSON.parse(record.response);if(Array.isArray(value)&&value[0]==="reset"&&typeof value[1]==="string")resetIds.add(value[1])}catch{}
+   }
+   const entries=data.responses.map(unpack).filter(e=>e&&!resetIds.has(e.id));
+   const visible=new Set(entries.map(e=>e.id));own=own.filter(e=>!visible.has(e.id));
+   renderBoard(entries);by("boardStatus").textContent="Local board. Last checked "+new Date().toLocaleTimeString()+".";
+  }catch(e){by("boardStatus").textContent="Board unavailable. Check the connection and try again."}
+ }
+ by("submitGroup").addEventListener("click",async()=>{
+  if(by("submitGroup").disabled)return;
+  busy=true;update();by("submitStatus").textContent="Submitting…";
+  try{
+   const group=by("groupName").value.trim(), safeguard=by("safeguard").value.trim();
+   const packed=JSON.stringify([group,ids().map(id=>String(id)+String(risks[id])).join(""),safeguard]);
+   if(packed.length>200)throw Error("Shorten the group name or safeguard to fit the board.");
+   const responseId=crypto.randomUUID();
+   const response=await localFetch(API+"/responses",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({sessionId:session,questionId:QUESTION,responseId,response:packed})});
+   const data=await response.json();if(!response.ok||!data.success)throw Error(data.error||"Submission failed.");
+   lastSubmittedId=responseId;own.push({id:responseId,group,ids:ids(),risks:{...risks},safeguard,time:new Date().toISOString()});submitted=true;by("submitStatus").textContent="Submitted. Your group is now visible on the joint board.";renderBoard(lastEntries);loadBoard();
+  }catch(e){by("submitStatus").textContent=e.message||"Submission failed. Please retry."}
+  finally{busy=false;update()}
+ });
+ by("resetGroup").addEventListener("click",()=>{lastSubmittedId=null;selected.clear();risks={};submitted=false;by("groupName").value="";by("safeguard").value="";by("submitStatus").textContent="Selection reset.";drawOptions();drawRisks();update()});
+ async function resetAnswer(entry,button,status){
+  button.disabled=true;status.textContent="Resetting…";
+  try{
+   const response=await localFetch(API+"/responses",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({sessionId:session,questionId:QUESTION,responseId:crypto.randomUUID(),response:JSON.stringify(["reset",entry.id])})});
+   const data=await response.json();if(!response.ok||!data.success)throw Error(data.error||"Reset failed.");
+   resetIds.add(entry.id);own=own.filter(e=>e.id!==entry.id);
+   if(lastSubmittedId===entry.id&&submitted){lastSubmittedId=null;by("resetGroup").click()}
+   renderBoard(lastEntries);by("boardStatus").textContent="Answer reset for "+entry.group+".";loadBoard();
+  }catch(e){status.textContent=e.message||"Reset failed. Try again.";button.disabled=false}
+ }
+ drawOptions();drawRisks();update();renderBoard([]);tab("framework");
+})(...[[{"name":"Analyse data with code","input":15,"output":5,"description":"Calculate spend totals and rankings in code.","risks":["Incorrect formulas or data types","Missing supplier records","Incorrect currency conversion"]},{"name":"Request changes only","input":0,"output":25,"description":"Generate only the revised sections.","risks":["Changes conflict with unchanged sections","Incomplete final evaluation record","Revision applied to the wrong section"]},{"name":"Limit context","input":25,"output":0,"description":"Include relevant proposal sections and definitions.","risks":["Omitted mandatory qualification","Missing contractual dependency","Relevant evidence excluded"]},{"name":"Specify output length","input":0,"output":30,"description":"Request a concise scoring table.","risks":["Insufficient justification for scores","Important exceptions omitted","Unclear evaluation rationale"]},{"name":"Separate unrelated conversations","input":15,"output":0,"description":"Use a fresh session with a short handover.","risks":["Loss of prior decisions","Missing evaluation assumptions","Inconsistent scoring across sessions"]},{"name":"Reuse Skills selectively","input":8,"output":0,"description":"Load the relevant evaluation procedure.","risks":["Outdated scoring procedure","Wrong skill selected","Missing category-specific criteria"]},{"name":"Match research depth to the decision","input":10,"output":5,"description":"Use targeted lookups for simple checks.","risks":["Unverified supplier claim","Missed contradictory evidence","Outdated external information"]},{"name":"Agree requirements early","input":0,"output":12,"description":"Confirm criteria before drafting.","risks":["Incorrect criteria agreed","Stakeholder requirements missed","Ambiguous scoring weights"]},{"name":"Remove repetitive content","input":0,"output":12,"description":"Avoid repeating background in each report.","risks":["Report loses essential context","Decision record becomes unclear","Missing evidence for reviewers"]},{"name":"Filter tool results and logs","input":12,"output":0,"description":"Return relevant errors and records.","risks":["Filter hides a critical error","Missing audit trail","Incorrect log time window"]}],[["Calculate supplier spend totals and rankings in Excel or Python. Send the results to AI for interpretation.","Anthropic reports 24% fewer input tokens for programmatic tool calling in an agentic search benchmark. The result is specific to that workflow.","https://platform.claude.com/docs/en/about-claude/models/optimizing-for-cost-and-intelligence"],["Request amended sections of a sourcing strategy. Generate a consolidated version when needed.","Illustration — 1,000 tokens of changes instead of 5,000 tokens saves 80% of visible output. Later consolidation adds tokens.","https://developers.openai.com/api/docs/guides/latency-optimization"],["Provide the relevant clause, definitions and related provisions for a liability review.","Illustration — 2,000 instead of 20,000 document tokens saves 90% of document input.","https://developers.openai.com/api/docs/guides/latency-optimization"],["Ask for five decision bullets within 150 words when that is sufficient.","Illustration — 300 words instead of 1,000 is about 70% fewer visible output tokens. Tokenisation varies.","https://developers.openai.com/api/docs/guides/latency-optimization"],["Start a new chat for an unrelated task. Carry forward a short handover for connected work.","Illustration — 4,000 relevant tokens instead of 40,000 history tokens saves 90% of that context component. Caching and compaction affect cost.","https://developers.openai.com/api/docs/guides/conversation-state"],["Store recurring tender evaluation or exam marking procedures and load the relevant one.","Illustration — 2,000 instead of 10,000 instruction tokens avoids 80% of that content before retrieval overhead.","https://www.anthropic.com/research/equipping-agents-for-the-real-world-with-agent-skills"],["Use a quick lookup for a definition and deeper research for a complex SaaS comparison.","The saving depends on the searches and synthesis avoided. No universal percentage is established.","https://help.openai.com/en/articles/10500283-deep-research-in-chatgpt"],["Agree the audience, decision, evidence and format before drafting.","Illustration — avoiding a full 5,000-token rewrite reduces drafting output from 10,000 to 5,000 tokens, before clarification overhead.",""],["Ask for findings and recommendations without repeating background already supplied.","Illustration — removing 150 redundant tokens from a 1,000-token answer saves 15% of visible output.","https://developers.openai.com/api/docs/guides/latency-optimization"],["Return relevant errors, timestamps and records from system logs. Keep the full logs for investigation.","Illustration — a 1,000-token summary instead of 10,000 log tokens saves 90% of log input.","https://platform.claude.com/docs/en/agents-and-tools/tool-use/manage-tool-context"]],["24% benchmark*","80% example","90% example","~70% example","90% example","Variable","Variable","50% example","15% example","90% example"]]);</script><style>html.itpf-cips-hidden img[data-itpf-cips-logo]{visibility:hidden!important}</style>
+
+
+
+<script src="dictionary.js"></script><script src="localize.js"></script></body></html>
