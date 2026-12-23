@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Interactive Procurement Presentation</title>
+<style>
+:root{--navy:#003b70;--blue:#168cff;--canvas:#e8eef3;--white:#fff}
+*{box-sizing:border-box}html,body{margin:0;height:100%;font-family:Arial,Helvetica,sans-serif;background:var(--canvas)}
+#presentation{height:100dvh;display:grid;grid-template-rows:auto minmax(0,1fr);overflow:hidden}
+.toolbar{background:var(--navy);color:white;display:flex;align-items:center;gap:8px;padding:8px 12px;min-height:50px;flex-wrap:wrap;z-index:2}
+.brand{font-size:14px;font-weight:700;margin-right:4px}.toolbar button,.toolbar select{height:34px;border:1px solid #ffffff55;border-radius:7px;background:#ffffff12;color:white;font:600 13px Arial,Helvetica,sans-serif;padding:0 10px;cursor:pointer}
+.toolbar button:hover,.toolbar button[aria-pressed=true]{background:var(--blue);border-color:var(--blue)}.toolbar button:disabled{opacity:.4;cursor:default}.toolbar select{min-width:200px;max-width:38vw}.toolbar option{background:white;color:#17233a}.counter{font-variant-numeric:tabular-nums;font-size:13px;white-space:nowrap}.spacer{flex:1}.languages{display:flex;gap:4px}.toolbar button:focus-visible,.toolbar select:focus-visible{outline:3px solid #8ae5ff;outline-offset:2px}
+#viewport{position:relative;overflow:hidden;min-height:0;background:#151927;display:grid;place-items:center}
+#stage{position:absolute;left:50%;top:50%;width:1280px;height:720px;transform-origin:center center;background:white;box-shadow:0 12px 40px #0005;overflow:hidden}
+iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:white}iframe[hidden]{display:none}
+#presentation:fullscreen{width:100vw;height:100vh}
+@media(max-width:650px){.toolbar{padding:6px 8px;gap:5px}.brand,.spacer{display:none}.toolbar select{min-width:100px;max-width:42vw;flex:1}.toolbar button{padding:0 8px}.counter{font-size:12px}#stage{width:100%;height:100%;transform:none!important;left:0;top:0;box-shadow:none}}
+</style></head><body>
+<div id="presentation">
+<header class="toolbar">
+ <span class="brand" id="brand">Procurement · Interactive slides</span>
+ <button id="prev" aria-label="Previous slide">←</button><button id="next" aria-label="Next slide">→</button>
+ <select id="selector" aria-label="Slide selector"></select><span class="counter" id="counter" aria-live="polite"></span>
+ <span class="spacer"></span>
+ <div class="languages" aria-label="Language"><button id="en" aria-pressed="true">EN</button><button id="uk" aria-pressed="false">UA</button></div>
+ <button id="fullscreen" aria-label="Full screen" title="Full screen">⛶ <span id="fullLabel">Full screen</span></button>
+</header>
+<div id="viewport"><div id="stage">
+<iframe src="itpf35.html" title="ITPF 35"></iframe>
+<iframe src="itpf48.html" title="ITPF 48" hidden></iframe>
+<iframe src="audit9.html" title="Supplier Performance and Audit 9" hidden></iframe>
+<iframe src="seg9.html" title="Supplier Segmentation 9" hidden></iframe>
+</div></div></div>
+<script>
+const names={en:['ITPF 35 · Cloud Services','ITPF 48 · Technology Procurement Framework — AI','Supplier Performance and Audit 9 · Assessment Card','Supplier Segmentation 9 · Hybrid Assessment'],uk:['ITPF 35 · Хмарні послуги','ITPF 48 · Фреймворк технологічних закупівель — ШІ','Оцінка та аудит 9 · Карта оцінки','Сегментація 9 · Гібридна оцінка']};
+let language='en',current=0;
+const el=id=>document.getElementById(id),frames=[...document.querySelectorAll('iframe')];
+function sendLanguage(frame){frame.contentWindow.postMessage({type:'procurement-language',language},location.origin)}
+function update(){
+ document.documentElement.lang=language;
+ el('brand').textContent=language==='en'?'Procurement · Interactive slides':'Закупівлі · Інтерактивні слайди';
+ el('selector').replaceChildren(...names[language].map((n,i)=>new Option(n,String(i))));
+ el('selector').value=String(current);el('counter').textContent=(current+1)+' / '+frames.length;
+ el('prev').disabled=current===0;el('next').disabled=current===frames.length-1;
+ el('en').setAttribute('aria-pressed',String(language==='en'));el('uk').setAttribute('aria-pressed',String(language==='uk'));
+ el('fullLabel').textContent=language==='en'?'Full screen':'На весь екран';
+ el('fullscreen').title=el('fullLabel').textContent;el('fullscreen').setAttribute('aria-label',el('fullLabel').textContent);
+ frames.forEach((f,i)=>{f.hidden=i!==current;sendLanguage(f)});
+}
+function go(n){if(n<0||n>=frames.length)return;current=n;history.replaceState(null,'','#'+(n+1));update()}
+frames.forEach(f=>f.addEventListener('load',()=>sendLanguage(f)));
+el('prev').onclick=()=>go(current-1);el('next').onclick=()=>go(current+1);el('selector').onchange=e=>go(Number(e.target.value));
+el('en').onclick=()=>{language='en';update()};el('uk').onclick=()=>{language='uk';update()};
+el('fullscreen').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await el('presentation').requestFullscreen()}catch{}};
+document.addEventListener('fullscreenchange',resize);
+function resize(){
+ if(innerWidth<=650)return;
+ const v=el('viewport'),s=Math.min(v.clientWidth/1280,v.clientHeight/720);
+ el('stage').style.transform='translate(-50%,-50%) scale('+s+')';
+}
+new ResizeObserver(resize).observe(el('viewport'));
+window.addEventListener('message',e=>{
+ if(!frames.some(f=>f.contentWindow===e.source)||e.data?.type!=='procurement-navigation')return;
+ go(current+e.data.direction);
+});
+document.addEventListener('keydown',e=>{if(e.target.closest('select,input,textarea')||e.altKey||e.ctrlKey||e.metaKey)return;if(['ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();go(current-1)}if(['ArrowRight','PageDown'].includes(e.key)){e.preventDefault();go(current+1)}});
+let initial=Number(location.hash.slice(1));if(initial>=1&&initial<=4)current=initial-1;
+update();resize();
+</script></body></html>
